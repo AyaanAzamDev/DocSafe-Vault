@@ -1,0 +1,185 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DocSafe Vault</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app-container">
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span>🛡️</span> DocSafe
+        </div>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard">🏠 Dashboard</button>
+            <button class="nav-btn" data-page="documents">📁 My Documents</button>
+            <button class="nav-btn" data-page="upload">⬆️ Upload Documents</button>
+            <button class="nav-btn" data-page="verification">🔍 Verification</button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>Secure Document Management</p>
+            <small>Prototype Version 1.0</small>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h2 id="page-title">Dashboard</h2>
+                <p>Secure Document Management & AI Verification</p>
+            </div>
+            <div class="profile">A</div>
+        </header>
+
+        <!-- Dashboard -->
+        <section id="dashboard" class="page active">
+
+            <div class="welcome-card">
+                <div>
+                    <h1>Your Documents, One Secure Place.</h1>
+                    <p>Manage and compare your important documents.</p>
+
+                    <button class="primary-btn" onclick="showPage('upload')">
+                        + Upload Documents
+                    </button>
+                </div>
+
+                <div class="shield">🛡️</div>
+            </div>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <span>📁 Total Documents</span>
+                    <h2 id="total-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>✅ Verified</span>
+                    <h2 id="verified-count">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <span>⚠️ Issues Found</span>
+                    <h2 id="issues-count">0</h2>
+                </div>
+
+            </div>
+
+            <div class="content-card">
+                <h3>Recent Documents</h3>
+
+                <div id="recent-documents">
+                    <p>No documents uploaded yet.</p>
+                </div>
+            </div>
+
+            <div class="alert-card">
+                <strong>📌 Document Updates</strong>
+                <p>Your document verification results will appear here.</p>
+            </div>
+
+        </section>
+
+        <!-- My Documents -->
+        <section id="documents" class="page">
+
+            <h2>My Documents</h2>
+            <p class="section-subtitle">
+                All your important documents in one place.
+            </p>
+
+            <div class="content-card">
+                <div id="document-list">
+                    <p>No documents uploaded yet.</p>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Upload Documents -->
+        <section id="upload" class="page">
+
+            <h2>Upload Documents</h2>
+
+            <p class="section-subtitle">
+                Upload two or more documents to compare their information.
+            </p>
+
+            <div class="content-card upload-card">
+
+                <div class="upload-icon">📄</div>
+
+                <h3>Select Documents</h3>
+
+                <p>Choose PDFs or images for comparison.</p>
+
+                <input
+                    type="file"
+                    id="file-input"
+                    accept=".pdf,.png,.jpg,.jpeg"
+                    multiple
+                >
+
+                <label for="file-input" class="primary-btn">
+                    Choose Documents
+                </label>
+
+                <p id="file-name">No files selected</p>
+
+                <select id="doc-category">
+                    <option value="Identity Proof">Identity Proof</option>
+                    <option value="Address Proof">Address Proof</option>
+                    <option value="Educational">Educational</option>
+                    <option value="Other">Other</option>
+                </select>
+
+                <button class="primary-btn" id="upload-btn">
+                    Upload & Verify Documents
+                </button>
+
+                <p id="verification-progress"></p>
+
+            </div>
+
+        </section>
+
+        <!-- Document Verification -->
+        <section id="verification" class="page">
+
+            <h2>Document Verification</h2>
+
+            <p class="section-subtitle">
+                Compare information across your uploaded documents.
+            </p>
+
+            <div class="content-card">
+
+                <h3>Verification Report</h3>
+
+                <div id="verification-list">
+                    Your verification report will appear here.
+                </div>
+
+                <div id="review-area"></div>
+
+            </div>
+
+        </section>
+</main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="script.js"></script>
+
+</body>
+</html>
